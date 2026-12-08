@@ -1,10 +1,6 @@
 <div align="center">
 
-# 🛡️ XAI-IDS-SIEM
-
-**Объяснимый модуль обнаружения вторжений для SIEM**
-
-*Explainable deep-learning intrusion detection with SHAP explanations, robustness evaluation and a Streamlit dashboard*
+<img src="docs/assets/banner.svg" alt="XAI-IDS-SIEM — Explainable Intrusion Detection for SIEM" width="100%">
 
 [![CI](https://github.com/Kyjoki/xai-siem-detector/actions/workflows/ci.yml/badge.svg)](https://github.com/Kyjoki/xai-siem-detector/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-3776AB?logo=python&logoColor=white)
@@ -12,7 +8,6 @@
 ![SHAP](https://img.shields.io/badge/XAI-SHAP-8A2BE2)
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 </div>
 
@@ -103,7 +98,3 @@ pytest
 |---|---|
 | 👤 | Kaiyrzhan Rauan |
 | 👤 | Tsoy Maksim |
-
-## 📄 Лицензия
-
-[MIT](LICENSE)
