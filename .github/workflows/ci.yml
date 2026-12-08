@@ -1,7 +1,7 @@
 name: CI
 
-# Push в любую ветку: lint + test. Если всё зелёное и ветка не main,
-# она автоматически вливается в main и удаляется. Pull request не нужен.
+# Push to any branch: lint + test. If everything is green and the branch is not main,
+# it is merged into main automatically and deleted. No pull request needed.
 on:
   push:
     branches: ["**"]
@@ -68,7 +68,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin "$SHA"
           if ! git merge --no-edit -m "merge: $BRANCH into main" "$SHA"; then
-            echo "::error::Конфликт с main. Сделайте 'git pull origin main' в ветке, решите конфликт и запушьте снова."
+            echo "::error::Conflict with main. Run 'git pull origin main' in your branch, resolve the conflict and push again."
             exit 1
           fi
           git push origin HEAD:main

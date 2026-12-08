@@ -48,5 +48,5 @@ select = ["E", "F", "W", "I", "B", "UP", "SIM"]
 testpaths = ["tests"]
 addopts = "-ra"
 markers = [
-    "slow: долгие тесты (обучение моделей), в CI не запускаются",
+    "slow: long-running tests (model training), skipped in CI",
 ]

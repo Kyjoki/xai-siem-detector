@@ -1,15 +1,15 @@
 ---
-name: Баг
-about: Что-то работает неправильно
+name: Bug
+about: Something does not work as expected
 labels: bug
 ---
 
-## Что произошло
+## What happened
 
-## Как воспроизвести
+## How to reproduce
 
 1.
 
-## Ожидалось
+## Expected behaviour
 
-## Окружение (ОС, версия Python)
+## Environment (OS, Python version)

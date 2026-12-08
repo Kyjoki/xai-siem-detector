@@ -1,6 +1,6 @@
-# Как работаем с репозиторием
+# Contributing
 
-## Установка
+## Setup
 
 ```bash
 python -m venv .venv
@@ -9,34 +9,38 @@ pip install -e ".[dev,ml,app]"
 pre-commit install
 ```
 
-## Как вносить изменения (без Pull Request)
+## Making changes (no pull requests)
 
-Каждая задача — в своей ветке от свежего `main`:
+Every task lives in its own branch created from an up-to-date `main`:
 
 ```bash
 git switch main && git pull
 git switch -c feat/short-name      # feat/ fix/ exp/ docs/ chore/
-# ... работа, коммиты ...
+# ... work, commit ...
 git push -u origin feat/short-name
 ```
 
-Дальше всё делает GitHub Actions (`.github/workflows/ci.yml`):
+GitHub Actions (`.github/workflows/ci.yml`) takes it from there:
 
-1. `lint` (ruff) и `test` (pytest на Python 3.11 и 3.12).
-2. Если всё зелёное — ветка **автоматически вливается в `main`** и удаляется.
-3. Если проверки красные — в `main` ничего не попадает. Исправьте и запушьте снова.
-4. Если конфликт с `main` — `git pull origin main` в своей ветке, решите конфликт, запушьте.
+1. `lint` (Ruff) and `test` (pytest on Python 3.11 and 3.12) run on the push.
+2. If everything is green, the branch is **merged into `main` automatically** and deleted.
+3. If a check fails, nothing reaches `main`. Fix it and push again.
+4. If the branch conflicts with `main`, run `git pull origin main` in your branch, resolve the conflict and push again.
 
-После мержа: `git switch main && git pull`.
+After the merge: `git switch main && git pull`.
 
-Перед push полезно проверить локально: `ruff check . && ruff format --check . && pytest`.
+Before pushing, it helps to run the checks locally: `ruff check . && ruff format --check . && pytest`.
 
-## Коммиты
+## Commits
 
-Формат: `<type>: <описание>` — `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `exp`.
+Format: `<type>: <description>` with type `feat`, `fix`, `docs`, `refactor`, `test`, `chore` or `exp`.
 
-## Данные и модели
+Each team member commits from their **own GitHub account**: the course assesses individual
+contribution through the version history.
 
-- UNSW-NB15 лежит в `data/raw/` и в git не попадает (см. `data/README.md`).
-- Веса моделей сохраняются в `models/` — тоже вне git.
-- Ноутбуки — в `notebooks/`, output очищается pre-commit-хуком `nbstripout`.
+## Data and models
+
+- Datasets live in `data/raw/` and are never committed (see [data/README.md](data/README.md)).
+- Model weights are saved to `models/`, also outside git.
+- Notebooks go to `notebooks/`; their outputs are stripped by the `nbstripout` pre-commit hook.
+- Reused code, data and models must be cited.

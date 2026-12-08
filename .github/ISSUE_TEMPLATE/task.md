@@ -1,13 +1,13 @@
 ---
-name: Задача
-about: Новая задача по проекту
+name: Task
+about: A new piece of work for the project
 labels: task
 ---
 
-## Цель
+## Goal
 
-## Что нужно сделать
+## To do
 
 - [ ]
 
-## Критерий готовности
+## Definition of done
