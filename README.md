@@ -42,4 +42,4 @@ pip install -e ".[dev,ml,app]"
 pytest
 ```
 
-Правила работы с ветками и PR — в [CONTRIBUTING.md](CONTRIBUTING.md).
+Как вносить изменения (push в ветку → CI → авто-мерж в main) — в [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -9,31 +9,31 @@ pip install -e ".[dev,ml,app]"
 pre-commit install
 ```
 
-## Ветки
+## Как вносить изменения (без Pull Request)
 
-- `main` защищена: прямые push запрещены, только через Pull Request.
-- Новая ветка от свежего `main` на каждую задачу:
-  - `feat/...` — новая функциональность (`feat/lstm-model`)
-  - `fix/...` — исправление
-  - `exp/...` — эксперимент / ноутбук
-  - `docs/...`, `chore/...` — документация, настройка
+Каждая задача — в своей ветке от свежего `main`:
 
 ```bash
 git switch main && git pull
-git switch -c feat/short-name
+git switch -c feat/short-name      # feat/ fix/ exp/ docs/ chore/
+# ... работа, коммиты ...
+git push -u origin feat/short-name
 ```
+
+Дальше всё делает GitHub Actions (`.github/workflows/ci.yml`):
+
+1. `lint` (ruff) и `test` (pytest на Python 3.11 и 3.12).
+2. Если всё зелёное — ветка **автоматически вливается в `main`** и удаляется.
+3. Если проверки красные — в `main` ничего не попадает. Исправьте и запушьте снова.
+4. Если конфликт с `main` — `git pull origin main` в своей ветке, решите конфликт, запушьте.
+
+После мержа: `git switch main && git pull`.
+
+Перед push полезно проверить локально: `ruff check . && ruff format --check . && pytest`.
 
 ## Коммиты
 
 Формат: `<type>: <описание>` — `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `exp`.
-
-## Pull Request
-
-1. Перед PR: `git fetch && git rebase origin/main`, затем `ruff check . && pytest`.
-2. Откройте PR в `main`, заполните шаблон.
-3. Мерж только когда CI зелёный (`lint` и `test`) и есть одобрение.
-4. Способ мержа — **Squash and merge**: одна задача = один коммит в `main`.
-   Ветка удаляется автоматически.
 
 ## Данные и модели
 
