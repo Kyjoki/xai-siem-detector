@@ -80,7 +80,7 @@
   <!-- title -->
   <text x="490" y="140" font-size="64" font-weight="800" fill="url(#title)" letter-spacing="1">XAI-IDS-SIEM</text>
   <text x="492" y="180" font-size="22" fill="#cbd5e1">Explainable Intrusion Detection for SIEM</text>
-  <text x="492" y="210" font-size="16" fill="#94a3b8">Объяснимый модуль обнаружения вторжений · UNSW-NB15</text>
+  <text x="492" y="210" font-size="16" fill="#94a3b8">Deep Learning in Cybersecurity · CIC-IDS2017 · UNSW-NB15</text>
 
   <!-- chips -->
   <g font-size="14" font-weight="600">
@@ -97,7 +97,7 @@
   <!-- "why?" explanation panel -->
   <g transform="translate(1040 80)">
     <rect width="200" height="200" rx="14" fill="#0b1230" stroke="#2a3768"/>
-    <text x="16" y="30" font-size="14" font-weight="700" fill="#e2e8f0">Почему атака?</text>
+    <text x="16" y="30" font-size="14" font-weight="700" fill="#e2e8f0">Why flagged?</text>
     <g font-size="11" fill="#94a3b8">
       <text x="16" y="62">sbytes</text>
       <text x="16" y="92">ct_srv_src</text>
@@ -112,7 +112,7 @@
     <rect class="bar" x="90" y="172" width="18" height="12" rx="3" fill="#60a5fa" style="animation-delay:.6s"/>
   </g>
 </g>
-  <text x="640" y="560" text-anchor="middle" font-size="22" fill="#94a3b8">Детекция атак · объяснение каждого алерта · устойчивость к шуму и FGSM</text>
+  <text x="640" y="560" text-anchor="middle" font-size="22" fill="#94a3b8">Detect attacks · explain every alert · test robustness to noise and FGSM</text>
   <text x="640" y="596" text-anchor="middle" font-size="18" fill="#64748b">github.com/Kyjoki/xai-siem-detector · CS-2409</text>
   <text x="640" y="72" text-anchor="middle" font-size="18" font-weight="600" fill="#5eead4" letter-spacing="4">EXPLAINABLE AI × CYBERSECURITY</text>
 </svg>
