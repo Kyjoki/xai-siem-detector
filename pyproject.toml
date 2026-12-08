@@ -7,6 +7,8 @@ name = "xai-ids"
 version = "0.1.0"
 description = "Explainable DL-based intrusion detection for SIEM (UNSW-NB15, SHAP, robustness, Streamlit)."
 readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Kaiyrzhan Rauan" }, { name = "Tsoy Maksim" }]
 requires-python = ">=3.11"
 dependencies = [
     "numpy>=1.26",
