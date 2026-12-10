@@ -80,7 +80,7 @@
   <!-- title -->
   <text x="490" y="140" font-size="64" font-weight="800" fill="url(#title)" letter-spacing="1">XAI-IDS-SIEM</text>
   <text x="492" y="180" font-size="22" fill="#cbd5e1">Explainable Intrusion Detection for SIEM</text>
-  <text x="492" y="210" font-size="16" fill="#94a3b8">Deep Learning in Cybersecurity · CIC-IDS2017 · UNSW-NB15</text>
+  <text x="492" y="210" font-size="16" fill="#94a3b8">Deep Learning in Cybersecurity · CIC-IDS2017</text>
 
   <!-- chips -->
   <g font-size="14" font-weight="600">
@@ -99,11 +99,11 @@
     <rect width="200" height="200" rx="14" fill="#0b1230" stroke="#2a3768"/>
     <text x="16" y="30" font-size="14" font-weight="700" fill="#e2e8f0">Why flagged?</text>
     <g font-size="11" fill="#94a3b8">
-      <text x="16" y="62">sbytes</text>
-      <text x="16" y="92">ct_srv_src</text>
-      <text x="16" y="122">sttl</text>
-      <text x="16" y="152">dload</text>
-      <text x="16" y="182">dur</text>
+      <text x="16" y="62">pkt_len</text>
+      <text x="16" y="92">flow_iat</text>
+      <text x="16" y="122">syn_flags</text>
+      <text x="16" y="152">bytes/s</text>
+      <text x="16" y="182">duration</text>
     </g>
     <rect class="bar" x="90" y="52" width="94" height="12" rx="3" fill="#ef4444"/>
     <rect class="bar" x="90" y="82" width="70" height="12" rx="3" fill="#f87171" style="animation-delay:.15s"/>

@@ -49,13 +49,13 @@ Working hypotheses (to be approved by the instructor in week 2):
 
 ## 🗂️ Data
 
-The final choice is agreed with the instructor; the plan below keeps the course dataset as the main one.
+The project uses the intrusion-detection dataset given by the course: **CIC-IDS2017**.
 
 | Dataset | Role | Source |
 |---|---|---|
-| **CIC-IDS2017** | Main intrusion-detection dataset (course track) | [UNB CIC](https://www.unb.ca/cic/datasets/ids-2017.html) |
-| **UNSW-NB15** | Second network → cross-dataset / distribution-shift test | [UNSW Canberra](https://research.unsw.edu.au/projects/unsw-nb15-dataset) |
-| NetFlow v2 versions (NF-\*) | Optional: shared feature set for train-on-one, test-on-other | [UQ NIDS datasets](https://staff.itee.uq.edu.au/marius/NIDS_datasets/) |
+| **CIC-IDS2017** | Training, evaluation and distribution-shift tests | [UNB CIC](https://www.unb.ca/cic/datasets/ids-2017.html) |
+
+Distribution shift is tested inside the same dataset, on a held-out capture day / attack scenario.
 
 Course assignments also use [PhiUSIIL](https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset)
 (phishing URLs), [Loghub HDFS_v1](https://github.com/logpai/loghub) (system logs) and
@@ -68,7 +68,7 @@ Only open, anonymised data is used, in line with the course privacy statement.
 
 ```mermaid
 flowchart LR
-    A[(Flow data<br/>CIC-IDS2017 ·<br/>UNSW-NB15)] --> B[Leakage-free<br/>train / val / test]
+    A[(Flow data<br/>CIC-IDS2017)] --> B[Leakage-free<br/>train / val / test]
     B --> C[Baselines<br/>LogReg · RF · GBM]
     B --> D{Neural models<br/>MLP · LSTM ·<br/>Transformer · AE}
     C --> E[Metrics on test<br/>threshold fixed on val]
@@ -95,7 +95,7 @@ flowchart LR
 | 8 | **Robustness** | Threat model: evasion attacker shifting attacker-controllable features within an L∞ budget ε; Gaussian noise vs FGSM / PGD at equal ε |
 | 9 | **Explanation stability** | Top-k Jaccard and Spearman rank correlation between clean and perturbed SHAP vectors |
 | 10 | **Mitigation** | Adversarial training; report gain in robustness *and* cost on clean data |
-| 11 | **Ablation & shift** | Ablate one design choice; train on CIC-IDS2017, test on UNSW-NB15 |
+| 11 | **Ablation & shift** | Ablate one design choice; evaluate on a held-out capture day / attack scenario |
 | 12 | **Prototype** | Inference + drift monitoring (PSI / KS) behind a Streamlit dashboard; model card |
 
 ### Models
@@ -193,4 +193,3 @@ Group **CS-2409**
 - S. Lundberg, S.-I. Lee — *A Unified Approach to Interpreting Model Predictions* (SHAP), NeurIPS 2017
 - I. Goodfellow, J. Shlens, C. Szegedy — *Explaining and Harnessing Adversarial Examples* (FGSM), ICLR 2015
 - I. Sharafaldin, A. H. Lashkari, A. A. Ghorbani — *Toward Generating a New Intrusion Detection Dataset* (CIC-IDS2017), ICISSP 2018
-- N. Moustafa, J. Slay — *UNSW-NB15: a comprehensive data set for network intrusion detection systems*, MilCIS 2015
