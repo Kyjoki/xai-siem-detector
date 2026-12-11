@@ -49,17 +49,11 @@ Working hypotheses (to be approved by the instructor in week 2):
 
 ## 🗂️ Data
 
-The project uses the intrusion-detection dataset given by the course: **CIC-IDS2017**.
-
 | Dataset | Role | Source |
 |---|---|---|
-| **CIC-IDS2017** | Training, evaluation and distribution-shift tests | [UNB CIC](https://www.unb.ca/cic/datasets/ids-2017.html) |
+| **UNSW-NB15** | Training, evaluation and distribution-shift tests | [UNSW Canberra](https://research.unsw.edu.au/projects/unsw-nb15-dataset) |
 
-Distribution shift is tested inside the same dataset, on a held-out capture day / attack scenario.
-
-Course assignments also use [PhiUSIIL](https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset)
-(phishing URLs), [Loghub HDFS_v1](https://github.com/logpai/loghub) (system logs) and
-[EMBER](https://github.com/elastic/ember) (malware features).
+Distribution shift is tested inside the dataset, on a held-out attack category.
 
 Raw data is **never committed**: it lives in `data/raw/` (see [data/README.md](data/README.md)).
 Only open, anonymised data is used, in line with the course privacy statement.
@@ -68,7 +62,7 @@ Only open, anonymised data is used, in line with the course privacy statement.
 
 ```mermaid
 flowchart LR
-    A[(Flow data<br/>CIC-IDS2017)] --> B[Leakage-free<br/>train / val / test]
+    A[(Flow data<br/>UNSW-NB15)] --> B[Leakage-free<br/>train / val / test]
     B --> C[Baselines<br/>LogReg · RF · GBM]
     B --> D{Neural models<br/>MLP · LSTM ·<br/>Transformer · AE}
     C --> E[Metrics on test<br/>threshold fixed on val]
@@ -95,34 +89,34 @@ flowchart LR
 | 8 | **Robustness** | Threat model: evasion attacker shifting attacker-controllable features within an L∞ budget ε; Gaussian noise vs FGSM / PGD at equal ε |
 | 9 | **Explanation stability** | Top-k Jaccard and Spearman rank correlation between clean and perturbed SHAP vectors |
 | 10 | **Mitigation** | Adversarial training; report gain in robustness *and* cost on clean data |
-| 11 | **Ablation & shift** | Ablate one design choice; evaluate on a held-out capture day / attack scenario |
+| 11 | **Ablation & shift** | Ablate one design choice; evaluate on a held-out attack category |
 | 12 | **Prototype** | Inference + drift monitoring (PSI / KS) behind a Streamlit dashboard; model card |
 
 ### Models
 
 | Model | Input | Why it is here |
 |---|---|---|
-| Logistic regression / RF / GBM | flow features | Classical baselines required by the course |
-| **MLP** | flow features | Strong, simple neural baseline (week 2) |
-| **LSTM** | windows of consecutive flows | Captures temporal patterns of an attack (week 4) |
-| **Transformer** | windows of consecutive flows | Attention-based comparison point (week 6) |
-| **Autoencoder** | flow features, benign only | Unsupervised anomaly detection; finds unseen attacks (week 5) |
+| Logistic regression / RF / GBM | flow features | Classical baselines |
+| **MLP** | flow features | Strong, simple neural baseline |
+| **LSTM** | windows of consecutive flows | Captures temporal patterns of an attack |
+| **Transformer** | windows of consecutive flows | Attention-based comparison point |
+| **Autoencoder** | flow features, benign only | Unsupervised anomaly detection; finds unseen attacks |
 
 ## 🗺️ Roadmap
 
-| Week | Course milestone | Project work | Status |
-|:-:|---|---|:-:|
-| 1 | Course start, track selection | Repository, CI, dataset choice | ✅ / ⏳ |
-| 2 | **Assignment 1** — MLP for intrusion detection | Topic and hypotheses approved | ⏳ |
-| 3 | — | Dataset card, related-work matrix (6–10 papers) | ⬜ |
-| 4 | **Assignment 2** — CNN & LSTM/GRU | Baseline notebook, fixed evaluation protocol | ⬜ |
-| 5 | **Midterm** — project milestone 1 | Research question, related work, data, baselines | ⬜ |
-| 6 | — | LSTM and Transformer on flows | ⬜ |
-| 7 | **Assignment 3** — AE, Transformer, explainability | SHAP, calibration, thresholds | ⬜ |
-| 8 | — | Threat model, FGSM / PGD, explanation stability | ⬜ |
-| 9 | **Assignment 4** — robustness & deployment | Adversarial training, dashboard, model card | ⬜ |
-| 10 | **Endterm** — project milestone 2 | 3-seed results, ablation, shift test, draft paper | ⬜ |
-| — | **Final defence** | Paper, model card, slides, live demo | ⬜ |
+| Week | Project work | Status |
+|:-:|---|:-:|
+| 1 | Repository, CI, topic and dataset | ✅ |
+| 2 | Research question and hypotheses approved | ⏳ |
+| 3 | Data audit, dataset card, related-work matrix (6–10 papers) | ⬜ |
+| 4 | Baseline notebook, fixed evaluation protocol | ⬜ |
+| 5 | MLP and autoencoder · **project milestone 1** | ⬜ |
+| 6 | LSTM and Transformer on flow windows | ⬜ |
+| 7 | SHAP explanations, calibration, thresholds | ⬜ |
+| 8 | Threat model, FGSM / PGD, explanation stability | ⬜ |
+| 9 | Adversarial training, dashboard, model card | ⬜ |
+| 10 | 3-seed results, ablation, shift test, draft paper · **project milestone 2** | ⬜ |
+| — | **Final defence**: paper, model card, slides, live demo | ⬜ |
 
 ✅ done · ⏳ in progress · ⬜ planned
 
@@ -152,7 +146,6 @@ flowchart LR
 
 ```
 src/xai_ids/      reusable package: data, models, training, metrics, XAI, robustness
-assignments/      course assignments A1–A4 (planned)
 project/          research project experiments (planned)
 app/              Streamlit dashboard (planned)
 notebooks/        exploratory notebooks
@@ -192,4 +185,4 @@ Group **CS-2409**
 - NIST AI 100-2 E2025 — *Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations*, 2025
 - S. Lundberg, S.-I. Lee — *A Unified Approach to Interpreting Model Predictions* (SHAP), NeurIPS 2017
 - I. Goodfellow, J. Shlens, C. Szegedy — *Explaining and Harnessing Adversarial Examples* (FGSM), ICLR 2015
-- I. Sharafaldin, A. H. Lashkari, A. A. Ghorbani — *Toward Generating a New Intrusion Detection Dataset* (CIC-IDS2017), ICISSP 2018
+- N. Moustafa, J. Slay — *UNSW-NB15: a comprehensive data set for network intrusion detection systems*, MilCIS 2015

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "xai-ids"
 version = "0.1.0"
-description = "Explainable DL-based intrusion detection for SIEM (CIC-IDS2017, SHAP, robustness, Streamlit)."
+description = "Explainable DL-based intrusion detection for SIEM (UNSW-NB15, SHAP, robustness, Streamlit)."
 readme = "README.md"
 authors = [{ name = "Kaiyrzhan Rauan" }, { name = "Tsoy Maksim" }]
 requires-python = ">=3.11"

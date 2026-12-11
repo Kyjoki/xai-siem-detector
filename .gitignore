@@ -17,7 +17,7 @@ coverage.xml
 htmlcov/
 .ipynb_checkpoints/
 
-# Data and artifacts (CIC-IDS2017 is large: keep it out of git)
+# Data and artifacts (UNSW-NB15 is large: keep it out of git)
 data/*
 !data/README.md
 models/
