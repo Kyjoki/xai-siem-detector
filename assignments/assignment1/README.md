@@ -6,7 +6,7 @@ PyTorch MLP with Logistic Regression and gradient boosting on the same leakage-f
 | Part | Content | Status |
 |---|---|---|
 | A | Data audit, leakage audit, chronological 70/15/15 split, train-only preprocessing | done |
-| B | Classical baselines | planned |
+| B | Classical baselines: Logistic Regression and gradient boosting, tuned on validation | done |
 | C | PyTorch MLP and threshold selection | planned |
 | D | Multi-seed evaluation, shift test, error analysis | planned |
 
@@ -29,10 +29,13 @@ Details, equations and screenshots: [report/Report_Assignment1.docx](report/Repo
 ```
 src/data.py            loading, timestamps, leak-free split, train-only preprocessing
 src/features.py        plain-language meaning of every CICFlowMeter column
+src/metrics.py         PR-AUC, precision, recall, F1, FPR and the validation threshold rule
 scripts/part_a.py      prints each Part A step in the terminal (used for the screenshots)
+scripts/part_b.py     tunes and compares the two baselines, one step at a time
 scripts/check_data.py  checks that the dataset files are the expected ones
 tests/                 unit tests for the split, preprocessing and feature descriptions
 results/part_a/        class distribution, feature decisions, split closeness, screenshots
+results/part_b/        tuning tables of both baselines and screenshots
 report/                the report (Word), filled in part by part
 data/                  where the dataset goes (not in git, see data/README.md)
 ```
@@ -48,6 +51,7 @@ pip install -r requirements.txt
 python scripts/check_data.py       # after downloading the data, see data/README.md
 pytest
 python scripts/part_a.py 1         # then 2, 3, 4, 6 (step 4 before 5 and 6)
+python scripts/part_b.py 1         # then 2, 3, 4 (needs data/processed from the notebook)
 ```
 
 ## Authors
