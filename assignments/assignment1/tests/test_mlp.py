@@ -1,7 +1,6 @@
 import numpy as np
 import torch
 from sklearn.metrics import average_precision_score
-
 from src.mlp import MLP, focal_loss, predict_scores, train_mlp
 
 
