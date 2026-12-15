@@ -22,7 +22,7 @@ PyTorch MLP with Logistic Regression and gradient boosting on the same leakage-f
 | Held-out shift slice | the whole Friday afternoon DDoS capture |
 | Shared minutes or model inputs between any two splits | 0 |
 
-Details, equations and screenshots: [report/Report_Assignment1.docx](report/Report_Assignment1.docx).
+Details, equations and screenshots: [report/DLC_Assignment1_Report_CS-2409_Tsoy_Kaiyrzhan.docx](report/DLC_Assignment1_Report_CS-2409_Tsoy_Kaiyrzhan.docx).
 
 ## Layout
 
@@ -41,7 +41,7 @@ results/part_a/        class distribution, feature decisions, split closeness, s
 results/part_b/        tuning tables of both baselines and screenshots
 results/part_c/        MLP tuning, training history, operating points, ablation and figures
 results/part_d/        test and shift tables, confusion matrices, per-class recall
-report/                the report (Word), filled in part by part
+report/                the final report (Word)
 data/                  where the dataset goes (not in git, see data/README.md)
 ```
 
