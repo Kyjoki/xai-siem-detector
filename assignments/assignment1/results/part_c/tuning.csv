@@ -1,0 +1,8 @@
+lr,weight_decay,loss,val PR-AUC,best epoch,epochs run,train s
+0.001,0.01,weighted_bce,0.999733,10,15,30.8
+0.001,0.0001,weighted_bce,0.999726,10,15,40.1
+0.0003,0.01,weighted_bce,0.999726,12,17,34.9
+0.0003,0.0001,weighted_bce,0.999725,12,17,30.6
+0.003,0.0001,weighted_bce,0.999691,12,17,36.8
+0.003,0.01,weighted_bce,0.999676,6,11,24.0
+0.001,0.01,focal,0.999642,4,9,20.7

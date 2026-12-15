@@ -7,7 +7,7 @@ PyTorch MLP with Logistic Regression and gradient boosting on the same leakage-f
 |---|---|---|
 | A | Data audit, leakage audit, chronological 70/15/15 split, train-only preprocessing | done |
 | B | Classical baselines: Logistic Regression and gradient boosting, tuned on validation | done |
-| C | PyTorch MLP and threshold selection | planned |
+| C | PyTorch residual MLP, imbalance loss, tuning, threshold, ablation | done |
 | D | Multi-seed evaluation, shift test, error analysis | planned |
 
 ## Part A in numbers
@@ -30,12 +30,15 @@ Details, equations and screenshots: [report/Report_Assignment1.docx](report/Repo
 src/data.py            loading, timestamps, leak-free split, train-only preprocessing
 src/features.py        plain-language meaning of every CICFlowMeter column
 src/metrics.py         PR-AUC, precision, recall, F1, FPR and the validation threshold rule
+src/mlp.py             residual MLP, weighted BCE and focal loss, training with early stopping
 scripts/part_a.py      prints each Part A step in the terminal (used for the screenshots)
 scripts/part_b.py     tunes and compares the two baselines, one step at a time
+scripts/part_c.py      trains and tunes the MLP, threshold and ablation, one step at a time
 scripts/check_data.py  checks that the dataset files are the expected ones
 tests/                 unit tests for the split, preprocessing and feature descriptions
 results/part_a/        class distribution, feature decisions, split closeness, screenshots
 results/part_b/        tuning tables of both baselines and screenshots
+results/part_c/        MLP tuning, training history, operating points, ablation and figures
 report/                the report (Word), filled in part by part
 data/                  where the dataset goes (not in git, see data/README.md)
 ```
@@ -52,6 +55,7 @@ python scripts/check_data.py       # after downloading the data, see data/README
 pytest
 python scripts/part_a.py 1         # then 2, 3, 4, 6 (step 4 before 5 and 6)
 python scripts/part_b.py 1         # then 2, 3, 4 (needs data/processed from the notebook)
+python scripts/part_c.py 1         # then 2, 3, 4, 5, 6 (step 3 before 4, 4 before 5; needs a GPU or patience)
 ```
 
 ## Authors
