@@ -1,0 +1,85 @@
+feature,meaning,decision,train_auc,val_auc
+Flow ID,connection identifier,dropped: identifier or time,,
+Source IP,sending host address,dropped: identifier or time,,
+Source Port,sending port,dropped: identifier or time,,
+Destination IP,receiving host address,dropped: identifier or time,,
+Destination Port,receiving port,dropped: identifier or time,,
+Timestamp,capture time,dropped: identifier or time,,
+Init_Win_bytes_forward,"initial TCP window, forward direction",dropped: host fingerprint (TCP window size),,
+Init_Win_bytes_backward,"initial TCP window, backward direction",dropped: host fingerprint (TCP window size),,
+Fwd Header Length.1,second copy of the forward header bytes,dropped: repeated column,,
+Bwd PSH Flags,"TCP PSH flag, backward direction",dropped: constant on train,,
+Bwd URG Flags,"TCP URG flag, backward direction",dropped: constant on train,,
+Fwd Avg Bytes/Bulk,"bulk transfer statistic (Bytes/Bulk), forward direction",dropped: constant on train,,
+Fwd Avg Packets/Bulk,"bulk transfer statistic (Packets/Bulk), forward direction",dropped: constant on train,,
+Fwd Avg Bulk Rate,"bulk transfer statistic (Bulk Rate), forward direction",dropped: constant on train,,
+Bwd Avg Bytes/Bulk,"bulk transfer statistic (Bytes/Bulk), backward direction",dropped: constant on train,,
+Bwd Avg Packets/Bulk,"bulk transfer statistic (Packets/Bulk), backward direction",dropped: constant on train,,
+Bwd Avg Bulk Rate,"bulk transfer statistic (Bulk Rate), backward direction",dropped: constant on train,,
+Subflow Fwd Packets,"packets per subflow, forward direction",dropped: identical to Total Fwd Packets on train,,
+Subflow Bwd Packets,"packets per subflow, backward direction",dropped: identical to Total Backward Packets on train,,
+SYN Flag Count,"TCP SYN flag, as counted by CICFlowMeter",dropped: identical to Fwd PSH Flags on train,,
+CWE Flag Count,"TCP CWE flag, as counted by CICFlowMeter",dropped: identical to Fwd URG Flags on train,,
+ECE Flag Count,"TCP ECE flag, as counted by CICFlowMeter",dropped: identical to RST Flag Count on train,,
+Protocol,transport protocol number,retained: protocol behaviour of the connection,0.231,0.226
+Flow Duration,time from first to last packet,retained: pacing of the flow; separates floods and slow DoS from normal use,0.836,0.876
+Total Fwd Packets,"number of packets, forward direction",retained: volume and shape of the exchange,0.716,0.747
+Total Backward Packets,"number of packets, backward direction",retained: volume and shape of the exchange,0.719,0.73
+Total Length of Fwd Packets,"payload bytes, forward direction",retained: volume and shape of the exchange,0.666,0.688
+Total Length of Bwd Packets,"payload bytes, backward direction",retained: volume and shape of the exchange,0.821,0.832
+Fwd Packet Length Max,"largest packet size in bytes, forward direction",retained: volume and shape of the exchange,0.695,0.727
+Fwd Packet Length Min,"smallest packet size in bytes, forward direction",retained: volume and shape of the exchange,0.203,0.193
+Fwd Packet Length Mean,"average packet size in bytes, forward direction",retained: volume and shape of the exchange,0.637,0.631
+Fwd Packet Length Std,"spread of packet size in bytes, forward direction",retained: volume and shape of the exchange,0.783,0.796
+Bwd Packet Length Max,"largest packet size in bytes, backward direction",retained: volume and shape of the exchange,0.858,0.864
+Bwd Packet Length Min,"smallest packet size in bytes, backward direction",retained: volume and shape of the exchange,0.201,0.188
+Bwd Packet Length Mean,"average packet size in bytes, backward direction",retained: volume and shape of the exchange,0.851,0.855
+Bwd Packet Length Std,"spread of packet size in bytes, backward direction",retained: volume and shape of the exchange,0.911,0.917
+Flow Bytes/s,bytes per second,retained: traffic intensity; floods and scans differ in rate,0.276,0.211
+Flow Packets/s,packets per second,retained: traffic intensity; floods and scans differ in rate,0.134,0.07
+Flow IAT Mean,"average gap between packets, both directions",retained: pacing of the flow; separates floods and slow DoS from normal use,0.86,0.929
+Flow IAT Std,"spread of gaps between packets, both directions",retained: pacing of the flow; separates floods and slow DoS from normal use,0.877,0.932
+Flow IAT Max,"longest gap between packets, both directions",retained: pacing of the flow; separates floods and slow DoS from normal use,0.887,0.938
+Flow IAT Min,"shortest gap between packets, both directions",retained: pacing of the flow; separates floods and slow DoS from normal use,0.346,0.313
+Fwd IAT Total,"total time between packets, forward direction",retained: pacing of the flow; separates floods and slow DoS from normal use,0.852,0.886
+Fwd IAT Mean,"average gap between packets, forward direction",retained: pacing of the flow; separates floods and slow DoS from normal use,0.89,0.939
+Fwd IAT Std,"spread of gaps between packets, forward direction",retained: pacing of the flow; separates floods and slow DoS from normal use,0.893,0.932
+Fwd IAT Max,"longest gap between packets, forward direction",retained: pacing of the flow; separates floods and slow DoS from normal use,0.904,0.949
+Fwd IAT Min,"shortest gap between packets, forward direction",retained: pacing of the flow; separates floods and slow DoS from normal use,0.484,0.457
+Bwd IAT Total,"total time between packets, backward direction",retained: pacing of the flow; separates floods and slow DoS from normal use,0.728,0.741
+Bwd IAT Mean,"average gap between packets, backward direction",retained: pacing of the flow; separates floods and slow DoS from normal use,0.745,0.762
+Bwd IAT Std,"spread of gaps between packets, backward direction",retained: pacing of the flow; separates floods and slow DoS from normal use,0.784,0.792
+Bwd IAT Max,"longest gap between packets, backward direction",retained: pacing of the flow; separates floods and slow DoS from normal use,0.754,0.767
+Bwd IAT Min,"shortest gap between packets, backward direction",retained: pacing of the flow; separates floods and slow DoS from normal use,0.695,0.709
+Fwd PSH Flags,"TCP PSH flag, forward direction",retained: protocol behaviour of the connection,0.491,0.487
+Fwd URG Flags,"TCP URG flag, forward direction","retained: protocol behaviour of the connection (near-constant, kept: a rare flag can still mark an attack)",0.5,0.5
+Fwd Header Length,"header bytes, forward direction","retained: protocol overhead, grows with the exchange",0.754,0.784
+Bwd Header Length,"header bytes, backward direction","retained: protocol overhead, grows with the exchange",0.751,0.762
+Fwd Packets/s,"packets per second, forward direction",retained: traffic intensity; floods and scans differ in rate,0.129,0.069
+Bwd Packets/s,"packets per second, backward direction",retained: traffic intensity; floods and scans differ in rate,0.178,0.108
+Min Packet Length,smallest packet size in bytes,retained: volume and shape of the exchange,0.202,0.188
+Max Packet Length,largest packet size in bytes,retained: volume and shape of the exchange,0.868,0.876
+Packet Length Mean,average packet size in bytes,retained: volume and shape of the exchange,0.851,0.863
+Packet Length Std,spread of packet size in bytes,retained: volume and shape of the exchange,0.876,0.884
+Packet Length Variance,variance of packet size,retained: volume and shape of the exchange,0.876,0.884
+FIN Flag Count,"TCP FIN flag, as counted by CICFlowMeter",retained: protocol behaviour of the connection,0.631,0.652
+RST Flag Count,"TCP RST flag, as counted by CICFlowMeter","retained: protocol behaviour of the connection (near-constant, kept: a rare flag can still mark an attack)",0.5,0.5
+PSH Flag Count,"TCP PSH flag, as counted by CICFlowMeter",retained: protocol behaviour of the connection,0.46,0.415
+ACK Flag Count,"TCP ACK flag, as counted by CICFlowMeter",retained: protocol behaviour of the connection,0.679,0.706
+URG Flag Count,"TCP URG flag, as counted by CICFlowMeter",retained: protocol behaviour of the connection,0.486,0.485
+Down/Up Ratio,backward to forward packet ratio,retained: balance of requests and replies,0.417,0.366
+Average Packet Size,average packet size as exported by CICFlowMeter,retained: volume and shape of the exchange,0.851,0.861
+Avg Fwd Segment Size,"average segment size, forward direction",retained: volume and shape of the exchange,0.637,0.631
+Avg Bwd Segment Size,"average segment size, backward direction",retained: volume and shape of the exchange,0.851,0.855
+Subflow Fwd Bytes,"bytes per subflow, forward direction",retained: volume and shape of the exchange,0.666,0.688
+Subflow Bwd Bytes,"bytes per subflow, backward direction",retained: volume and shape of the exchange,0.821,0.832
+act_data_pkt_fwd,forward packets that carry data,retained: volume and shape of the exchange,0.544,0.572
+min_seg_size_forward,"smallest header segment, forward direction","retained: protocol overhead, grows with the exchange",0.557,0.529
+Active Mean,average active period of the flow,retained: pacing of the flow; separates floods and slow DoS from normal use,0.711,0.748
+Active Std,spread of the active period of the flow,retained: pacing of the flow; separates floods and slow DoS from normal use,0.447,0.443
+Active Max,largest active period of the flow,retained: pacing of the flow; separates floods and slow DoS from normal use,0.711,0.748
+Active Min,smallest active period of the flow,retained: pacing of the flow; separates floods and slow DoS from normal use,0.711,0.749
+Idle Mean,average idle period of the flow,retained: pacing of the flow; separates floods and slow DoS from normal use,0.861,0.92
+Idle Std,spread of the idle period of the flow,retained: pacing of the flow; separates floods and slow DoS from normal use,0.463,0.464
+Idle Max,largest idle period of the flow,retained: pacing of the flow; separates floods and slow DoS from normal use,0.861,0.92
+Idle Min,smallest idle period of the flow,retained: pacing of the flow; separates floods and slow DoS from normal use,0.858,0.917

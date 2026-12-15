@@ -1,0 +1,16 @@
+Label,train,val,test,shift
+BENIGN,1138031,238470,240487,80093
+Bot,943,114,294,0
+DDoS,0,0,0,127997
+DoS GoldenEye,7489,2016,776,0
+DoS Hulk,121348,27780,22757,0
+DoS Slowhttptest,4083,1068,76,0
+DoS slowloris,3836,828,702,0
+FTP-Patator,3814,969,1144,0
+Heartbleed,5,2,4,0
+Infiltration,30,3,3,0
+PortScan,1790,2,133,0
+SSH-Patator,1919,636,589,0
+Web Attack - Brute Force,953,246,220,0
+Web Attack - Sql Injection,8,5,3,0
+Web Attack - XSS,500,62,83,0
