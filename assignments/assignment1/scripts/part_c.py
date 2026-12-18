@@ -49,7 +49,7 @@ def load(name):
     """Preprocessed split saved in Part A: X = 62 scaled features, y = 1 for attack."""
     path = PROCESSED / f"{name}.npz"
     if not path.exists():
-        raise SystemExit(f"{path} is missing: run the Part A notebook first.")
+        raise SystemExit(f"{path} is missing: run scripts/part_a.py 4 and 7 first.")
     data = np.load(path)
     return data["X"], data["y"]
 

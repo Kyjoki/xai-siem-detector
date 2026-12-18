@@ -7,15 +7,16 @@ Usage, from the project root:
     python scripts/part_a.py 4     # chronological split and proof that the splits do not overlap
     python scripts/part_a.py 5     # class distribution per split
     python scripts/part_a.py 6     # preprocessing fitted on train only
+    python scripts/part_a.py 7     # save the preprocessed splits used by Parts B-D
 
 Step 1 reads the raw CSVs (about a minute) and caches them; later steps reuse the cache.
-The logic is the same as in notebooks/assignment1.ipynb, Part A.
 """
 
 import pickle
 import sys
 from pathlib import Path
 
+import joblib
 import numpy as np
 import pandas as pd
 
@@ -104,7 +105,7 @@ def step2():
 
 
 def prepared():
-    """Flows after leakage drops, deduplication and the split (same order as the notebook)."""
+    """Flows after leakage drops, deduplication and the split."""
     flows, _ = load()
     flows = flows.copy()
     dropped = IDENTIFIER_COLUMNS + HOST_FINGERPRINT_COLUMNS + [REPEATED_HEADER_COLUMN]
@@ -209,7 +210,29 @@ def step6():
     )
 
 
-STEPS = {"1": step1, "2": step2, "3": step3, "4": step4, "5": step5, "6": step6}
+def step7():
+    flows, features = split_flows()
+    title("STEP 7. Save the preprocessed splits for Parts B-D")
+    # The preprocessor is fitted on train only, exactly as in step 6.
+    train = flows.loc[flows["split"] == "train", features].to_numpy(np.float64)
+    preprocessor = preprocess_fit(train)
+    for name in SPLIT_NAMES:
+        part = flows[flows["split"] == name]
+        # X = scaled features, y = 1 for attack, plus attack name and minute for error analysis.
+        np.savez_compressed(
+            CACHE.with_name(f"{name}.npz"),
+            X=preprocessor.transform(part[features].to_numpy(np.float64)).astype(np.float32),
+            y=(part["Label"] != BENIGN).to_numpy(np.int8),
+            label=part["Label"].to_numpy(str),
+            minute=part["minute"].to_numpy(),
+        )
+        print(f"{name:5} {len(part):>10,} rows saved")
+    # Part D needs the fitted pipeline to show raw feature values of single flows.
+    record = {"preprocessor": preprocessor, "features": features}
+    joblib.dump(record, CACHE.with_name("preprocessor.joblib"))
+
+
+STEPS = {"1": step1, "2": step2, "3": step3, "4": step4, "5": step5, "6": step6, "7": step7}
 
 if __name__ == "__main__":
     if len(sys.argv) != 2 or sys.argv[1] not in STEPS:

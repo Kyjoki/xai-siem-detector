@@ -55,8 +55,8 @@ python -m venv .venv
 pip install -r requirements.txt
 python scripts/check_data.py       # after downloading the data, see data/README.md
 pytest
-python scripts/part_a.py 1         # then 2, 3, 4, 6 (step 4 before 5 and 6)
-python scripts/part_b.py 1         # then 2, 3, 4 (needs data/processed from the notebook)
+python scripts/part_a.py 1         # then 2 to 7 (step 4 before 5, 6 and 7)
+python scripts/part_b.py 1         # then 2, 3, 4 (needs data/processed from part_a.py 7)
 python scripts/part_c.py 1         # then 2, 3, 4, 5, 6 (step 3 before 4, 4 before 5; needs a GPU or patience)
 python scripts/part_d.py 1         # then 2 to 7 (step 1 shows the saved seeds, --retrain trains again)
 ```
@@ -67,4 +67,4 @@ Tsoy Maksim and Kaiyrzhan Rauan, CS-2409. Instructor: Beibarys Tulenov.
 
 Dataset: I. Sharafaldin, A. H. Lashkari, A. A. Ghorbani, "Toward Generating a New Intrusion
 Detection Dataset and Intrusion Traffic Characterization", ICISSP 2018.
-Generative AI (Claude, Anthropic) was used while writing the code and the report; see the report.
+Generative AI (Claude, Anthropic) was used while writing the code and the report.
