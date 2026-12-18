@@ -44,6 +44,7 @@ BOOSTING_GRID = {
 
 
 def title(text):
+    """Print a header so each step is easy to find in the terminal."""
     print("\n" + "=" * 72 + f"\n{text}\n" + "=" * 72)
 
 
@@ -61,6 +62,7 @@ def tune(make_model, grid):
     X_train, y_train = load("train")
     X_val, y_val = load("val")
     rows, best = [], None
+    # Try every combination; the clock measures only the fitting.
     for params in ParameterGrid(grid):
         model = make_model(**params)
         start = time.perf_counter()
@@ -88,6 +90,7 @@ def save(name, model, seconds, params):
 
 
 def step1():
+    """Show the data both baselines get and the class weights."""
     X_train, y_train = load("train")
     X_val, y_val = load("val")
     title("STEP 1. Data for the baselines (same splits as the MLP)")
@@ -103,6 +106,7 @@ def step1():
 
 
 def step2():
+    """Tune Logistic Regression on validation and save the best model."""
     title("STEP 2. Logistic Regression: tune the regularisation strength C")
 
     def make(C):
@@ -115,6 +119,7 @@ def step2():
 
 
 def step3():
+    """Tune gradient boosting on validation and save the best model."""
     title("STEP 3. Histogram gradient boosting: tune depth, leaf size, learning rate")
 
     def make(**params):
@@ -139,8 +144,10 @@ def latency_ms_per_1000(model, X, repeats=5):
 
 
 def step4():
+    """Compare the two tuned baselines: metrics, threshold, training time, latency."""
     X_val, y_val = load("val")
     title("STEP 4. Tuned baselines on validation (threshold: max recall at FPR <= 1%)")
+    # Both models are loaded from disk and judged by the same rule.
     results = {}
     for label, name in [
         ("Logistic Regression", "logistic.joblib"),

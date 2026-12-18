@@ -38,6 +38,7 @@ EXPECTED = {
 
 
 def sha256(path: Path) -> str:
+    """Checksum of one file, used to confirm it is the same file we used."""
     digest = hashlib.sha256()
     with path.open("rb") as handle:
         # Read in 1 MB chunks so a 280 MB file never sits in memory at once.
@@ -47,6 +48,7 @@ def sha256(path: Path) -> str:
 
 
 def main() -> int:
+    """Compare every expected file with its checksum and report problems."""
     problems = 0
     for name, expected in EXPECTED.items():
         path = RAW / name

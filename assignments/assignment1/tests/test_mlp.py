@@ -5,18 +5,21 @@ from src.mlp import MLP, focal_loss, predict_scores, train_mlp
 
 
 def toy(n, seed):
+    """Small artificial problem: attack when the first two features are large."""
     rng = np.random.default_rng(seed)
     X = rng.normal(size=(n, 5)).astype(np.float32)
     return X, (X[:, 0] + X[:, 1] > 1).astype(np.int8)
 
 
 def test_forward_returns_one_logit_per_row():
+    """The output has one value per flow."""
     out = MLP(n_features=5, width=16, blocks=2)(torch.zeros(7, 5))
 
     assert out.shape == (7,)
 
 
 def test_focal_loss_without_focusing_equals_cross_entropy():
+    """With gamma 0 focal loss is plain BCE."""
     logits, target = torch.tensor([-2.0, 0.5, 3.0]), torch.tensor([0.0, 1.0, 1.0])
 
     expected = torch.nn.functional.binary_cross_entropy_with_logits(logits, target)
@@ -25,12 +28,14 @@ def test_focal_loss_without_focusing_equals_cross_entropy():
 
 
 def test_focal_loss_shrinks_easy_examples():
+    """Focal loss almost ignores confident correct answers."""
     logits, target = torch.tensor([6.0]), torch.tensor([1.0])
 
     assert focal_loss(logits, target, gamma=2.0) < 0.01 * focal_loss(logits, target, gamma=0.0)
 
 
 def test_training_learns_and_returns_the_best_checkpoint():
+    """Training works and restores the best epoch."""
     X, y = toy(2000, 0)
     X_val, y_val = toy(500, 1)
 
@@ -53,6 +58,7 @@ def test_training_learns_and_returns_the_best_checkpoint():
 
 
 def test_constant_schedule_keeps_the_learning_rate():
+    """The two schedules really differ."""
     X, y = toy(600, 0)
 
     _, history, _ = train_mlp(
@@ -65,6 +71,7 @@ def test_constant_schedule_keeps_the_learning_rate():
 
 
 def test_skip_connection_changes_the_output_but_not_the_size():
+    """Skip links add no parameters."""
     torch.manual_seed(0)
     with_skip = MLP(n_features=5, width=16, blocks=2, residual=True).eval()
     without_skip = MLP(n_features=5, width=16, blocks=2, residual=False).eval()

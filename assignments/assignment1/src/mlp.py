@@ -27,6 +27,7 @@ class ResidualBlock(nn.Module):
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         # Residual connection: the block learns a correction on top of its input.
+        """Forward pass; returns raw logits, the sigmoid is applied later."""
         return x + self.layers(x) if self.skip else self.layers(x)
 
 
@@ -51,6 +52,7 @@ class MLP(nn.Module):
         self.head = nn.Linear(width, 1)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
+        """Forward pass; returns raw logits, the sigmoid is applied later."""
         return self.head(self.body(x)).squeeze(-1)
 
 

@@ -41,6 +41,7 @@ pd.set_option("display.width", 110, "display.max_rows", 80, "display.max_columns
 
 
 def title(text):
+    """Print a header so each step is easy to find in the terminal."""
     print("\n" + "=" * 72 + f"\n{text}\n" + "=" * 72)
 
 
@@ -60,6 +61,7 @@ def raw_features(flows):
 
 
 def step1():
+    """Load the eight capture files and show the size and the class counts."""
     flows, blank_rows = load()
     title("STEP 1. Load CIC-IDS2017 (8 capture files)")
     print(f"Rows in the files     : {len(flows) + blank_rows.sum():,}")
@@ -74,6 +76,7 @@ def step1():
 
 
 def step2():
+    """Data quality: missing and infinite values, constant columns, duplicates."""
     flows, _ = load()
     title("STEP 2. Data quality")
     numeric = flows.select_dtypes("number")
@@ -98,6 +101,7 @@ def step2():
     print(f"\nConstant columns ({(top == 1).sum()}): {', '.join(top[top == 1].index)}")
     near = top[(top >= 0.999) & (top < 1)]
     print(f"Near-constant columns ({len(near)}): {', '.join(near.index)}")
+    # Count exact copies, then copies that differ only in identifiers.
     exact = flows.drop(columns="capture").duplicated().sum()
     behaviour = flows[features + ["Label"]].duplicated().sum()
     print(f"\nDuplicate rows, all columns           : {exact:,}")
@@ -122,8 +126,10 @@ def prepared():
     flows.loc[main, "split"] = assign_splits(flows.loc[main, "minute"], flows.loc[main, "Label"])
     # Feature audit on train only: drop constant and identical columns.
     train = flows[flows["split"] == "train"]
+    # A column with a single value on train carries no information.
     constant = [c for c in candidates if train[c].nunique(dropna=False) <= 1]
     rest = [c for c in candidates if c not in constant]
+    # Keep only the first of two columns that hold the same values.
     identical = {}
     for i, first in enumerate(rest):
         for second in rest[i + 1 :]:
@@ -134,6 +140,7 @@ def prepared():
 
 
 def step3():
+    """Leakage audit: list every dropped column with the reason."""
     flows, features, dropped, constant, identical, removed = prepared()
     title("STEP 3. Leakage audit: what we drop and why")
     reasons = {c: "identifier / time (names hosts and sessions)" for c in IDENTIFIER_COLUMNS}
@@ -147,6 +154,7 @@ def step3():
 
 
 def step4():
+    """Split by time, remove repeats across splits and prove there is no overlap."""
     flows, features, *_ = prepared()
     title("STEP 4. Chronological split by 1-minute groups + overlap check")
     preprocessor = preprocess_fit(
@@ -177,6 +185,7 @@ def step4():
 
 
 def split_flows():
+    """Read the split made by step 4, so steps 5-7 do not repeat it."""
     path = CACHE.with_name("part_a_split.pkl")
     if not path.exists():
         raise SystemExit("Run step 4 first.")
@@ -184,6 +193,7 @@ def split_flows():
 
 
 def step5():
+    """Count the flows of every class in each split."""
     flows, _ = split_flows()
     title("STEP 5. Class distribution per split")
     counts = pd.crosstab(flows["Label"], flows["split"])[SPLIT_NAMES]
@@ -194,6 +204,7 @@ def step5():
 
 
 def step6():
+    """Fit the preprocessing on train and show that test statistics were never used."""
     flows, features = split_flows()
     title("STEP 6. Preprocessing fitted on train only")
     train = flows.loc[flows["split"] == "train", features].to_numpy(np.float64)
@@ -211,6 +222,7 @@ def step6():
 
 
 def step7():
+    """Save the scaled splits and the fitted preprocessor for Parts B, C and D."""
     flows, features = split_flows()
     title("STEP 7. Save the preprocessed splits for Parts B-D")
     # The preprocessor is fitted on train only, exactly as in step 6.

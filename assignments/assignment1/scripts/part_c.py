@@ -42,6 +42,7 @@ pd.set_option("display.width", 110, "display.max_columns", 12)
 
 
 def title(text):
+    """Print a header so each step is easy to find in the terminal."""
     print("\n" + "=" * 72 + f"\n{text}\n" + "=" * 72)
 
 
@@ -55,6 +56,7 @@ def load(name):
 
 
 def load_config():
+    """Read the setting chosen by step 3."""
     path = MODELS / "mlp_config.json"
     if not path.exists():
         raise SystemExit("Run step 3 first: it saves the chosen setting.")
@@ -69,10 +71,12 @@ def train(config, seed=SEED, **extra):
 
 
 def best_epoch(history):
+    """The epoch with the highest validation PR-AUC (its weights were kept)."""
     return max(history, key=lambda epoch: epoch["val_pr_auc"])
 
 
 def step1():
+    """Show the layers of the network and count its trainable parameters."""
     X_train, _ = load("train")
     model = MLP(X_train.shape[1])
     title("STEP 1. The network: residual MLP")
@@ -98,6 +102,7 @@ def step1():
 
 
 def step2():
+    """Compare plain BCE, weighted BCE and focal loss on example predictions."""
     _, y_train = load("train")
     pos_weight = (y_train == 0).sum() / (y_train == 1).sum()
     title("STEP 2. Loss for imbalanced classes")
@@ -123,10 +128,12 @@ def step2():
 
 
 def step3():
+    """Tune learning rate, weight decay and loss by validation PR-AUC."""
     title("STEP 3. Tune learning rate, weight decay and loss on validation")
     rows = []
 
     def run(lr, weight_decay, loss):
+        """Train one setting and record its validation result."""
         config = {"lr": lr, "weight_decay": weight_decay, "loss": loss}
         _, history, seconds = train(config)
         top = best_epoch(history)
@@ -141,9 +148,11 @@ def step3():
         )
         print("  ", rows[-1], flush=True)
 
+    # Grid search with weighted BCE: 3 learning rates x 2 weight decays.
     for lr in LR_GRID:
         for weight_decay in WEIGHT_DECAY_GRID:
             run(lr, weight_decay, "weighted_bce")
+    # Then focal loss is tried once at the best point of the grid.
     best = max(rows, key=lambda row: row["val PR-AUC"])
     print("\nFocal loss at the best learning rate and weight decay:")
     run(best["lr"], best["weight_decay"], "focal")
@@ -164,6 +173,7 @@ def step3():
 
 
 def step4():
+    """Train the chosen setting, save the weights and plot the learning curves."""
     config = load_config()
     title("STEP 4. Training the chosen setting (seed 42): early stopping on validation PR-AUC")
     model, history, seconds = train(config)
@@ -183,6 +193,7 @@ def step4():
     RESULTS.mkdir(parents=True, exist_ok=True)
     table.to_csv(RESULTS / "history.csv", index=False)
 
+    # Learning curves: loss on the left, validation PR-AUC on the right.
     fig, (left, right) = plt.subplots(1, 2, figsize=(11, 4))
     left.plot(table["epoch"], table["train_loss"], label="train")
     left.plot(table["epoch"], table["val_loss"], label="validation")
@@ -209,6 +220,7 @@ def latency_ms_per_1000(model, X, device, repeats=5):
 
 
 def step5():
+    """Choose the threshold on validation, then measure size and latency."""
     path = MODELS / "mlp.pt"
     if not path.exists():
         raise SystemExit("Run step 4 first: it saves the trained network.")
@@ -219,6 +231,7 @@ def step5():
     model.eval()
     score = predict_scores(model, X_val)
     title("STEP 5. Operating threshold, chosen on validation (the test split stays closed)")
+    # Compare three false-alarm budgets and the default threshold 0.5.
     benign, attack = int((y_val == 0).sum()), int((y_val == 1).sum())
     rows = []
     for label, threshold in [
@@ -267,6 +280,7 @@ def step5():
     fig.savefig(RESULTS / "threshold_sweep.png", dpi=150)
     print(f"Figure saved: {RESULTS / 'threshold_sweep.png'}")
 
+    # Cost of the model: size and prediction time on CPU and GPU.
     n_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
     cpu = latency_ms_per_1000(model, X_val, "cpu")
     gpu = latency_ms_per_1000(model, X_val, "cuda") if DEVICE == "cuda" else float("nan")
@@ -275,6 +289,7 @@ def step5():
 
 
 def step6():
+    """Ablation over 3 seeds: remove the skip connections or the cosine schedule."""
     config = load_config()
     title("STEP 6. Ablation: what do the skip connections and the cosine schedule give?")
     variants = {
@@ -283,6 +298,7 @@ def step6():
         "constant learning rate": {"schedule": "constant"},
     }
     rows = []
+    # Each variant changes one thing and is trained with the same seeds.
     for name, extra in variants.items():
         for seed in ABLATION_SEEDS:
             _, history, seconds = train(config, seed=seed, **extra)

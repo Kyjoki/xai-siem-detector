@@ -47,6 +47,7 @@ pd.set_option("display.width", 130, "display.max_columns", 14)
 
 
 def title(text):
+    """Print a header so each step is easy to find in the terminal."""
     print("\n" + "=" * 72 + f"\n{text}\n" + "=" * 72)
 
 
@@ -59,6 +60,7 @@ def load(name):
 
 
 def load_mlp(seed):
+    """Load the saved network of one seed with its threshold and training cost."""
     path = MODELS / f"mlp_seed{seed}.pt"
     if not path.exists():
         raise SystemExit("Run step 1 first: it trains and saves the three networks.")
@@ -81,6 +83,7 @@ def parameter_counts(logreg, trees, mlp):
 
 def all_models():
     """Every model as (name, seed, scoring function, locked threshold, train seconds)."""
+    # The baselines and their thresholds were saved by Part B.
     logreg = joblib.load(MODELS / "logistic.joblib")
     trees = joblib.load(MODELS / "histgradientboosting.joblib")
     out = [
@@ -99,6 +102,7 @@ def all_models():
             trees["train_seconds"],
         ),
     ]
+    # One network per seed, each with its own validation threshold.
     for seed in SEEDS:
         model, threshold, seconds, _ = load_mlp(seed)
         out.append(("MLP", seed, lambda X, m=model: predict_scores(m, X), threshold, seconds))
@@ -120,6 +124,7 @@ def evaluate_everything():
     models, n_params = all_models()
     data = {name: load(name) for name in ["test", "shift"]}
     rows, scores = [], {}
+    # Every model scores both splits and gets the same metrics.
     for name, seed, predict, threshold, seconds in models:
         for split, part in data.items():
             score = predict(part["X"])
@@ -133,6 +138,7 @@ def evaluate_everything():
                 "train s": seconds,
                 "parameters": n_params[name],
             }
+            # Latency is measured once, on the test split, on the CPU.
             if split == "test":
                 row["ms / 1000 flows"] = latency_ms_per_1000(predict, part["X"])
             rows.append(row)
@@ -145,6 +151,7 @@ def summary_table(runs, split):
     mean = part.groupby("model").mean().loc[ORDER]
     std = part.groupby("model").std().loc[ORDER]
     table = {}
+    # Format each cell: counts, seconds, or metrics (MLP with std over seeds).
     for name in ORDER:
         table[name] = {}
         for column in mean.columns:
@@ -183,6 +190,7 @@ def show_saved_seeds():
 
 
 def step1():
+    """Train the network with three seeds, or show the runs already saved."""
     title("STEP 1. Train the selected MLP with three seeds (CPU, like the baselines)")
     saved = all((MODELS / f"mlp_seed{seed}.pt").exists() for seed in SEEDS)
     if saved and "--retrain" not in sys.argv:
@@ -191,6 +199,7 @@ def step1():
     print("Setting from Part C:", config, "\n")
     train, val = load("train"), load("val")
     rows = []
+    # Train on train, stop early on val, choose the threshold on val.
     for seed in SEEDS:
         model, history, seconds = train_mlp(
             train["X"], train["y"], val["X"], val["y"], seed=seed, device="cpu", **config
@@ -210,6 +219,7 @@ def step1():
         )
         print("  ", rows[-1], flush=True)
         MODELS.mkdir(parents=True, exist_ok=True)
+        # Keep weights, threshold and cost so later steps do not retrain.
         torch.save(
             {
                 "state": model.cpu().state_dict(),
@@ -228,6 +238,7 @@ def step1():
 
 
 def step2():
+    """Score the test split once, with the thresholds locked on validation."""
     title("STEP 2. Test split (first and only use): thresholds locked on validation")
     runs, _, _ = evaluate_everything()
     RESULTS.mkdir(parents=True, exist_ok=True)
@@ -239,6 +250,7 @@ def step2():
 
 
 def step3():
+    """Score the unseen Friday DDoS capture with the same thresholds."""
     title("STEP 3. Shift test: Friday DDoS capture (never seen, thresholds still locked)")
     runs, _, _ = evaluate_everything()
     table = summary_table(runs, "shift").drop(
@@ -268,10 +280,12 @@ def flagged_by_model(scores, models):
 
 
 def step4():
+    """Draw the confusion matrices and count flagged flows per class."""
     title("STEP 4. Confusion matrices and recall per class (MLP: seed 42)")
     _, scores, models = evaluate_everything()
     flagged, chosen, thresholds = flagged_by_model(scores, models)
     data = {name: load(name) for name in ["test", "shift"]}
+    # Top row: test split. Bottom row: shift split. One column per model.
     fig, axes = plt.subplots(2, 3, figsize=(12, 7))
     for row, split in enumerate(["test", "shift"]):
         for ax, (name, seed) in zip(axes[row], chosen.items(), strict=True):
@@ -285,6 +299,7 @@ def step4():
     RESULTS.mkdir(parents=True, exist_ok=True)
     fig.savefig(RESULTS / "confusion_matrices.png", dpi=150)
     print(f"Figure saved: {RESULTS / 'confusion_matrices.png'}\n")
+    # Share of flows flagged per class; for BENIGN this is the false-alarm rate.
     labels = data["test"]["label"]
     per_class = pd.DataFrame(
         {name: pd.Series(f).groupby(labels).mean() for name, f in flagged.items()}
@@ -324,6 +339,7 @@ def raw_values(state, values):
 
 
 def error_groups(state):
+    """Indices of missed attacks, false alarms and MLP/boosting disagreements."""
     test, flagged = state["test"], state["flagged"]
     attack = test["y"] == 1
     missed = np.flatnonzero(attack & ~flagged["MLP"])
@@ -333,10 +349,12 @@ def error_groups(state):
 
 
 def step5():
+    """Summarise where the MLP errs and what the false alarms have in common."""
     title("STEP 5. Where the MLP makes mistakes on test (seed 42)")
     state = error_state()
     test = state["test"]
     labels, minutes = test["label"], test["minute"]
+    # Missed attacks by type, and the minutes with the most false alarms.
     attack, missed, false_alarms, disagree = error_groups(state)
     print(f"Attacks missed by the MLP: {len(missed):,} of {int(attack.sum()):,}")
     print(pd.Series(labels[missed]).value_counts().to_string())
@@ -357,11 +375,13 @@ def step5():
     features = state["features"]
 
     def column(name):
+        """One feature of all test flows, converted back from the scaled value."""
         i = features.index(name)
         return np.expm1(
             np.abs(test["X"][:, i] * state["scaler"].scale_[i] + state["scaler"].mean_[i])
         )
 
+    # A flow is without payload when it carries no bytes in both directions.
     empty = (column("Total Length of Fwd Packets") < 0.5) & (
         column("Total Length of Bwd Packets") < 0.5
     )
@@ -381,6 +401,7 @@ def describe(state, index, heading):
     """One error case: model scores, nearest training flows, features far from benign."""
     test, train = state["test"], state["train"]
     x = test["X"][index]
+    # Euclidean distance to all training flows; keep the 25 nearest.
     distance = torch.cdist(torch.from_numpy(x[None]).to(state["device"]), state["train_tensor"])[0]
     near = torch.topk(distance, 25, largest=False)
     neighbours = pd.Series(train["label"][near.indices.cpu().numpy()]).value_counts().to_dict()
@@ -400,6 +421,7 @@ def describe(state, index, heading):
         "| nearest distance",
         round(float(near.values[0]), 3),
     )
+    # The six features that differ most from a typical benign flow.
     top = np.argsort(-np.abs(x - benign_median))[:6]
     table = pd.DataFrame(
         {
@@ -419,6 +441,7 @@ def cases(state):
     mlp = state["scores"][("MLP", MAIN_SEED, "test")]
     trees = state["scores"][("HistGradientBoosting", 0, "test")]
     attack, missed, false_alarms, disagree = error_groups(state)
+    # Pick the cases by a fixed rule, not by hand.
     rare = pd.Series(labels[missed]).value_counts().idxmax()
     pool_missed = missed[labels[missed] == rare]
     worst_minute = pd.Series(minutes[false_alarms]).value_counts().index[0]
@@ -439,6 +462,7 @@ def cases(state):
 
 
 def step6():
+    """Print the missed attack and the false alarm in detail."""
     title("STEP 6. Error cases 1 and 2")
     state = error_state()
     for index, heading in cases(state)[:2]:
@@ -446,6 +470,7 @@ def step6():
 
 
 def step7():
+    """Print the model disagreement and the rare-class miss in detail."""
     title("STEP 7. Error cases 3 and 4")
     state = error_state()
     for index, heading in cases(state)[2:]:
