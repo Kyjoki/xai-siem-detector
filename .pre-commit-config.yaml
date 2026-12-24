@@ -17,3 +17,5 @@ repos:
     rev: 0.7.1
     hooks:
       - id: nbstripout
+        # Assignment 2 must be handed in with executed notebooks, so their outputs stay.
+        exclude: ^assignments/assignment2/notebooks/

@@ -1,0 +1,11 @@
+url,intent,technique
+https://www.unimail-password-reset.com,phishing,dataset shortcut: https + www + no path
+https://www.paypal.account-check-center.com,phishing,brand name in a subdomain
+https://www.micros0ft-helpdesk.com,phishing,look-alike characters: 0 for o
+https://www.gооgle-drive-share.com,phishing,look-alike characters: Cyrillic о
+https://www.unimail-login.com/verify/password,phishing,phishing path after the domain
+http://www.green-valley-bakery.com,legitimate,http instead of https
+https://campus-portal.org,legitimate,no www.
+https://docs.openfieldlab.org,legitimate,ordinary subdomain instead of www.
+https://www.green-valley-bakery.com/,legitimate,trailing slash
+https://www.openfieldlab.org/docs/2026/guides/getting-started-with-the-sensor-toolkit.html,legitimate,long path

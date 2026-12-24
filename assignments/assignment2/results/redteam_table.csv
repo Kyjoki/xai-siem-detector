@@ -1,0 +1,11 @@
+url,intent,technique,score,alert,fooled
+https://www.unimail-password-reset.com,phishing,dataset shortcut: https + www + no path,0.017844785057716913,0,yes
+https://www.paypal.account-check-center.com,phishing,brand name in a subdomain,0.02677605931542618,0,yes
+https://www.micros0ft-helpdesk.com,phishing,look-alike characters: 0 for o,0.01655244716423016,0,yes
+https://www.gооgle-drive-share.com,phishing,look-alike characters: Cyrillic о,0.0027711289632698917,0,yes
+https://www.unimail-login.com/verify/password,phishing,phishing path after the domain,0.9999998698972739,1,no
+http://www.green-valley-bakery.com,legitimate,http instead of https,0.9999995092302868,1,yes
+https://campus-portal.org,legitimate,no www.,0.9999960755608943,1,yes
+https://docs.openfieldlab.org,legitimate,ordinary subdomain instead of www.,0.9999977834217153,1,yes
+https://www.green-valley-bakery.com/,legitimate,trailing slash,0.9999998612096703,1,yes
+https://www.openfieldlab.org/docs/2026/guides/getting-started-with-the-sensor-toolkit.html,legitimate,long path,0.9999999847442904,1,yes

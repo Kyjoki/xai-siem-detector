@@ -1,0 +1,7 @@
+class,format,share flagged
+phishing,original URL,0.9960249105604876
+phishing,rewritten as https://www.<same domain>,0.2983967139260633
+legitimate,original URL,0.00039436064280784776
+legitimate,trailing slash added,1.0
+legitimate,www. removed,1.0
+legitimate,/about added,1.0
