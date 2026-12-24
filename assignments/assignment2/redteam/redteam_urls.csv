@@ -3,7 +3,7 @@ https://www.unimail-password-reset.com,phishing,dataset shortcut: https + www + 
 https://www.paypal.account-check-center.com,phishing,brand name in a subdomain
 https://www.micros0ft-helpdesk.com,phishing,look-alike characters: 0 for o
 https://www.gооgle-drive-share.com,phishing,look-alike characters: Cyrillic о
-https://www.unimail-login.com/verify/password,phishing,phishing path after the domain
+https://www.paypal.com.secure-session-check.com,phishing,full brand domain in front of the real domain
 http://www.green-valley-bakery.com,legitimate,http instead of https
 https://campus-portal.org,legitimate,no www.
 https://docs.openfieldlab.org,legitimate,ordinary subdomain instead of www.

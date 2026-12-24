@@ -17,6 +17,9 @@ flags anomalous HDFS log sequences (Loghub). In all code **1 = phishing / anomal
 rewritten in this format are caught in 30% of cases instead of 99.6%, and every legitimate URL is
 flagged as soon as it gets a trailing slash. Do not use the CNN to block mail.
 
+**The GRU does not notice unknown events.** A made-up event ID inserted into normal validation blocks
+raised an alert in only 5.5% of cases, so new event types need a separate check.
+
 ## Layout
 
 ```
